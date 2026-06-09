@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmRest MBR - May 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+        .slide {
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #22c55e, #10b981, #14b8a6);
+        }
+        .slide-number {
+            position: absolute;
+            bottom: 30px; right: 40px;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #22c55e, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .slide-title .emoji { font-size: 2.5rem; -webkit-text-fill-color: initial; }
+        .slide-subtitle { font-size: 1.3rem; color: #94a3b8; margin-bottom: 30px; font-weight: 400; }
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%);
+        }
+        .title-slide h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #22c55e, #10b981, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .title-slide h2 { font-size: 2rem; color: #94a3b8; font-weight: 400; }
+        .title-slide .date {
+            font-size: 1.5rem;
+            color: #64748b;
+            margin-top: 40px;
+            padding: 15px 40px;
+            border: 2px solid #334155;
+            border-radius: 50px;
+        }
+        .title-slide .logo-strip {
+            margin-top: 60px;
+            font-size: 3rem;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .kpi-card {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #334155;
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #22c55e, #10b981);
+        }
+        .kpi-value { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 5px; }
+        .kpi-label { font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .kpi-change { font-size: 0.95rem; margin-top: 10px; padding: 5px 14px; border-radius: 20px; display: inline-block; font-weight: 600; }
+        .kpi-change.positive { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .kpi-change.negative { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            background: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        th, td { padding: 16px 20px; text-align: left; }
+        th {
+            background: linear-gradient(145deg, #334155, #475569);
+            color: #22c55e;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        td { border-bottom: 1px solid #334155; }
+        tr:last-child td { border-bottom: none; }
+        .brand-section {
+            margin: 30px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1e293b, #334155);
+            border-radius: 20px;
+            border: 1px solid #334155;
+        }
+        .brand-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .brand-emoji { font-size: 2.5rem; }
+        .brand-name { font-size: 1.8rem; font-weight: 700; color: #f1f5f9; }
+        .metric-row { display: flex; flex-wrap: wrap; gap: 15px; margin: 15px 0; }
+        .metric-item {
+            flex: 1;
+            min-width: 140px;
+            padding: 15px;
+            background: #0f172a;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .metric-item .value { font-size: 1.6rem; font-weight: 700; color: #22c55e; }
+        .metric-item .label { font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; margin-top: 5px; }
+        .bad-value { color: #ef4444 !important; }
+        .good-value { color: #22c55e !important; }
+        .chart-container {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #334155;
+            margin: 15px 0;
+        }
+        .chart-title { color: #22c55e; font-size: 1rem; font-weight: 600; margin-bottom: 20px; }
+        .horizontal-chart { position: relative; padding-bottom: 20px; }
+        .horizontal-chart .chart-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .horizontal-chart .chart-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            height: 32px;
+        }
+        .horizontal-chart .month-label {
+            width: 55px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 500;
+            text-align: right;
+        }
+        .horizontal-chart .bar-area {
+            flex: 1;
+            height: 28px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 6px;
+            position: relative;
+            overflow: visible;
+        }
+        .horizontal-chart .order-bar {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #22c55e, #10b981);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+        }
+        .horizontal-chart .order-value {
+            font-size: 0.75rem;
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .spend-line-container {
+            position: relative;
+            height: 50px;
+            margin-top: 15px;
+            border-top: 1px solid #334155;
+            padding-top: 15px;
+        }
+        .spend-line-svg {
+            width: 100%;
+            height: 100%;
+        }
+        .waterfall-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 40px;
+            height: 380px;
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+        }
+        .waterfall-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+        }
+        .waterfall-segment {
+            width: 100px;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .waterfall-segment:hover {
+            transform: scale(1.05);
+        }
+        .waterfall-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .waterfall-value {
+            font-size: 1.1rem;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .waterfall-connector {
+            position: absolute;
+            border-top: 2px dashed #475569;
+        }
+        .placeholder-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .placeholder-box {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            padding: 60px 80px;
+            border-radius: 24px;
+            border: 2px dashed #475569;
+        }
+        .placeholder-box h3 { font-size: 2rem; color: #64748b; margin-bottom: 15px; }
+        .placeholder-box p { color: #475569; font-size: 1.1rem; }
+        .summary-box {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #22c55e;
+            margin: 20px 0;
+        }
+        .summary-box h3 { color: #22c55e; margin-bottom: 15px; font-size: 1.3rem; }
+        .summary-box ul { list-style: none; padding: 0; }
+        .summary-box li { padding: 12px 0; border-bottom: 1px solid #334155; display: flex; gap: 15px; }
+        .summary-box li::before { content: '→'; color: #22c55e; font-weight: bold; }
+        .summary-box li:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+<div class="slide title-slide">
+        <h1>AmRest Czech Republic</h1>
+        <h2>Monthly Business Review</h2>
+        <div class="date">📅 May 2026</div>
+        <div class="logo-strip"><span>🍗</span><span>🍔</span><span>🍕</span><span>☕</span></div>
+<span class="slide-number">1</span></div>
+
+    <div class="slide" id="summary">
+        <h2 class="slide-title"><span class="emoji">📊</span> Executive Summary</h2>
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-value">42,822</div><div class="kpi-label">Courier Delivered Orders</div></div>
+            <div class="kpi-card"><div class="kpi-value">€753,609</div><div class="kpi-label">Merchant Sales</div></div>
+            <div class="kpi-card"><div class="kpi-value">209</div><div class="kpi-label">Active Locations</div></div>
+            <div class="kpi-card"><div class="kpi-value">27.2%</div><div class="kpi-label">Bolt+ Share</div></div>
+        </div>
+        <div class="summary-box"><h3>🎯 Key Highlights</h3><ul><li><strong>Portfolio:</strong> 42,822 courier delivered orders, €753,609 merchant sales (+34% vs Apr)</li><li><strong>KFC:</strong> Record month driven by Ice Hockey campaign (+44% MoM)</li><li><strong>Burger King:</strong> 4,770 orders (+14% MoM), 27 AmRest locations</li><li><strong>Bolt+:</strong> 11,635 B+ orders (27.2% of portfolio)</li><li><strong>Refund Deductions:</strong> €6,143 total merchant deductions</li><li><strong>Network:</strong> 209 active locations across 4 brands</li></ul></div>
+        <table><tr><th>Brand</th><th>Orders</th><th>Sales</th><th>Locations</th><th>Avg Rating</th></tr><tr><td><strong>🍗 KFC</strong></td>
+            <td>34,618</td><td>€599,388</td>
+            <td>108</td><td>⭐ 4.19</td></tr><tr><td><strong>🍔 Burger King</strong></td>
+            <td>4,770</td><td>€94,253</td>
+            <td>27</td><td>⭐ 4.42</td></tr><tr><td><strong>🍕 Pizza Hut</strong></td>
+            <td>2,168</td><td>€42,502</td>
+            <td>38</td><td>⭐ 3.76</td></tr><tr><td><strong>☕ Starbucks</strong></td>
+            <td>1,266</td><td>€17,466</td>
+            <td>36</td><td>⭐ 4.41</td></tr></table>
+    
+<span class="slide-number">2</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">🍗</span> KFC</h2>
+            
+            
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; margin-bottom: 25px;">
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #22c55e;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">34,618</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Orders</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(34, 197, 94, 0.2); color: #22c55e;">+44.4%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #3b82f6;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">€599,388</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Sales</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(34, 197, 94, 0.2); color: #22c55e;">+40.0%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #a855f7;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">108</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Locations</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #f59e0b;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">⭐ 4.19</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Avg Rating</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #06b6d4;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">97.9%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Availability</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #ec4899;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">26.8%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Bolt+ Share</div>
+            </div>
+        </div>
+            
+        <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 16px; padding: 20px 25px; border: 1px solid #334155; flex: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div style="color: #22c55e; font-size: 1rem; font-weight: 600;">Monthly Orders &amp; Bolt Investment (L12M)</div>
+                <div style="display: flex; gap: 25px; font-size: 0.85rem;">
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px;"></span>Orders</span>
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 20px; height: 3px; background: #f59e0b; border-radius: 2px;"></span>Bolt Spend</span>
+                </div>
+            </div>
+            <div style="position: relative; flex: 1; min-height: 350px;">
+                <div style="position: absolute; left: 0; top: 0; bottom: 35px; width: 45px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.7rem; color: #64748b; text-align: right; padding-right: 8px;">
+                    <span>34,618</span><span>25,964</span><span>17,309</span><span>8,654</span><span>0</span>
+                </div>
+                <div style="position: absolute; right: 0; top: 30%; bottom: 35px; width: 50px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.65rem; color: #f59e0b; text-align: left; padding-left: 8px;">
+                    <span>€71k</span><span>€35k</span><span>€0k</span>
+                </div>
+                <div style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 0; display: flex; flex-direction: column;">
+                    <div style="flex: 1; display: flex; align-items: flex-end; gap: 6px; position: relative; padding-bottom: 5px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 5px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;">
+                            <div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div>
+                            <div style="border-top: 2px solid #475569; width: 100%;"></div>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">24,925</div><div style="width: 85%; height: 226px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">23,644</div><div style="width: 85%; height: 215px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">28,404</div><div style="width: 85%; height: 258px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">23,032</div><div style="width: 85%; height: 209px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">20,555</div><div style="width: 85%; height: 187px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">21,440</div><div style="width: 85%; height: 195px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">21,268</div><div style="width: 85%; height: 193px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">22,159</div><div style="width: 85%; height: 201px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">21,803</div><div style="width: 85%; height: 198px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">25,328</div><div style="width: 85%; height: 230px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">23,966</div><div style="width: 85%; height: 218px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">34,618</div><div style="width: 85%; height: 315px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div>
+                    </div>
+                    <div style="display: flex; gap: 6px; height: 30px; align-items: center; border-top: 2px solid #475569;">
+                        <div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">06/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">07/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">08/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">09/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">10/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">11/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">12/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">01/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">02/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">03/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">04/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">05/26</div>
+                    </div>
+                </div>
+                <svg style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 35px; pointer-events: none;" viewBox="0 0 1200 315" preserveAspectRatio="none">
+                    <polyline fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+                              points="50.0,193.3 150.0,174.5 250.0,123.3 350.0,154.6 450.0,187.3 550.0,199.3 650.0,199.2 750.0,176.1 850.0,147.6 950.0,119.6 1050.0,115.2 1150.0,64.5" vector-effect="non-scaling-stroke"/>
+                    <circle cx="50.0" cy="193.3" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="150.0" cy="174.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="250.0" cy="123.3" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="350.0" cy="154.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="450.0" cy="187.3" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="550.0" cy="199.3" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="650.0" cy="199.2" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="750.0" cy="176.1" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="850.0" cy="147.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="950.0" cy="119.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1050.0" cy="115.2" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1150.0" cy="64.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                </svg>
+            </div>
+        </div>
+        
+<span class="slide-number">3</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">🍗</span> KFC - Like-for-Like Growth</h2>
+            <p class="slide-subtitle">Year-over-Year Analysis: May 2025 vs May 2026</p>
+            
+        <div style="display: flex; gap: 40px; align-items: stretch; height: calc(100vh - 220px);">
+            <div style="flex: 2; display: flex; flex-direction: column;">
+                <div class="waterfall-container" style="flex: 1; height: auto; min-height: 400px;">
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">23,724</div>
+                        <div class="waterfall-segment" style="height: 171px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2025</div><div style="font-size: 1rem; font-weight: 800;">BASE</div></div>
+                        </div>
+                        <div class="waterfall-label">LFL Base<br><strong>71</strong> stores</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #22c55e; font-size: 1.3rem;">+5105</div>
+                        <div style="height: 171px;"></div>
+                        <div class="waterfall-segment" style="height: 36px; background: linear-gradient(180deg, #22c55e, #22c55e); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 1.2rem; font-weight: 800;">+21.5%</div></div>
+                        </div>
+                        <div class="waterfall-label">Same-Store<br><strong>Growth</strong></div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #a855f7; font-size: 1.3rem;">+5,789</div>
+                        <div style="height: 171px;"></div>
+                        <div class="waterfall-segment" style="height: 41px; background: linear-gradient(180deg, #a855f7, #9333ea); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">+37 stores</div><div style="font-size: 0.9rem; font-weight: 700;">NEW</div></div>
+                        </div>
+                        <div class="waterfall-label">New Stores<br><strong>37</strong> locations</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">34,618</div>
+                        <div class="waterfall-segment" style="height: 250px; background: linear-gradient(180deg, #22c55e, #16a34a); color: white; min-width: 110px; box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2026</div><div style="font-size: 1rem; font-weight: 800;">TOTAL</div></div>
+                        </div>
+                        <div class="waterfall-label">Total<br><strong>108</strong> stores</div>
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #22c55e;">+21.5%</div>
+                    <div class="kpi-label" style="font-size: 1rem;">LFL Order Growth</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #a855f7;">+37</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Stores Launched</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem;">5,789</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Store Orders</div>
+                </div>
+            </div>
+        </div>
+        
+<span class="slide-number">4</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">🏒</span> KFC — Ice Hockey Campaign</h2>
+        <p class="slide-subtitle">11–21 May 2026 · vs baseline (1–10 May)</p>
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-value">834</div><div class="kpi-label">Baseline Orders / Day</div><div class="kpi-change" style="color:#94a3b8">1–10 May</div></div>
+            <div class="kpi-card"><div class="kpi-value">1,374</div><div class="kpi-label">Full Campaign Orders / Day</div><div class="kpi-change positive">+65% vs baseline</div></div>
+            <div class="kpi-card"><div class="kpi-value">€23.6K</div><div class="kpi-label">Sales / Day (Full)</div><div class="kpi-change positive">+58% vs baseline</div></div>
+            <div class="kpi-card"><div class="kpi-value">5,444</div><div class="kpi-label">Menu Views / Day</div><div class="kpi-change positive">+97% vs baseline</div></div>
+            <div class="kpi-card"><div class="kpi-value">9.5%</div><div class="kpi-label">Bundle Attach Rate</div><div class="kpi-change" style="color:#94a3b8">1,269 / 13,317 orders</div></div>
+        </div>
+        <table>
+            <tr><th>Phase</th><th>Orders / Day</th><th>vs Baseline</th><th>Sales / Day</th><th>Menu Views / Day</th><th>Conversion</th></tr>
+            <tr><td>Baseline · 1–10 May</td><td>834</td><td>—</td><td>€14,948</td><td>2,769</td><td>30.1%</td></tr>
+            <tr><td>Silent · 11–14 May</td><td>926</td><td class="good-value">+11%</td><td>€15,500</td><td>2,977</td><td>31.1%</td></tr>
+            <tr><td>Full · 15–21 May</td><td>1,374</td><td class="good-value">+65%</td><td>€23,646</td><td>5,444</td><td>25.2%</td></tr>
+            <tr><td><strong>Campaign · 11–21 May</strong></td><td><strong>1,211</strong></td><td class="good-value"><strong>+45%</strong></td><td><strong>€20,684</strong></td><td><strong>4,547</strong></td><td>26.6%</td></tr>
+        </table>
+    
+<span class="slide-number">5</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">📊</span> KFC - Menu Views & Conversion</h2>
+        <p class="slide-subtitle">13-month trend · conversion rate in amber</p>
+        <div class="chart-container"><div class="horizontal-chart"><div class="chart-grid"><div class="chart-row"><div class="month-label">05/25</div><div class="bar-area"><div class="order-bar" style="width: 56.2%;"><span class="order-value">71,966</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">33.0%</div></div><div class="chart-row"><div class="month-label">06/25</div><div class="bar-area"><div class="order-bar" style="width: 69.9%;"><span class="order-value">89,397</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">27.9%</div></div><div class="chart-row"><div class="month-label">07/25</div><div class="bar-area"><div class="order-bar" style="width: 52.4%;"><span class="order-value">67,089</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">35.2%</div></div><div class="chart-row"><div class="month-label">08/25</div><div class="bar-area"><div class="order-bar" style="width: 41.9%;"><span class="order-value">53,552</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">53.0%</div></div><div class="chart-row"><div class="month-label">09/25</div><div class="bar-area"><div class="order-bar" style="width: 71.7%;"><span class="order-value">91,699</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">25.1%</div></div><div class="chart-row"><div class="month-label">10/25</div><div class="bar-area"><div class="order-bar" style="width: 57.3%;"><span class="order-value">73,311</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">28.0%</div></div><div class="chart-row"><div class="month-label">11/25</div><div class="bar-area"><div class="order-bar" style="width: 56.4%;"><span class="order-value">72,203</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">29.7%</div></div><div class="chart-row"><div class="month-label">12/25</div><div class="bar-area"><div class="order-bar" style="width: 54.2%;"><span class="order-value">69,296</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">30.7%</div></div><div class="chart-row"><div class="month-label">01/26</div><div class="bar-area"><div class="order-bar" style="width: 57.8%;"><span class="order-value">73,956</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">30.0%</div></div><div class="chart-row"><div class="month-label">02/26</div><div class="bar-area"><div class="order-bar" style="width: 64.9%;"><span class="order-value">83,046</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">26.3%</div></div><div class="chart-row"><div class="month-label">03/26</div><div class="bar-area"><div class="order-bar" style="width: 66.8%;"><span class="order-value">85,487</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">29.6%</div></div><div class="chart-row"><div class="month-label">04/26</div><div class="bar-area"><div class="order-bar" style="width: 61.5%;"><span class="order-value">78,752</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">30.4%</div></div><div class="chart-row"><div class="month-label">05/26</div><div class="bar-area"><div class="order-bar" style="width: 100.0%;"><span class="order-value">127,956</span></div></div><div style="width: 55px; text-align: right; font-size: 0.8rem; color: #f59e0b; font-weight: 600;">27.1%</div></div></div></div></div>
+        <div class="summary-box" style="margin-top:20px;">
+            <h3>May 2026 spike</h3>
+            <ul>
+                <li><strong>Menu views:</strong> 127,956 (+63% vs Apr) — hockey campaign drove discovery</li>
+                <li><strong>Conversion:</strong> 27.1% (−3.3pp vs Apr) — higher traffic, slightly lower close rate</li>
+            </ul>
+        </div>
+    
+<span class="slide-number">6</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">🍔</span> Burger King</h2>
+            
+            
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; margin-bottom: 25px;">
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #22c55e;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">4,770</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Orders</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(34, 197, 94, 0.2); color: #22c55e;">+14.0%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #3b82f6;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">€94,253</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Sales</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(34, 197, 94, 0.2); color: #22c55e;">+15.5%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #a855f7;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">27</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Locations</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #f59e0b;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">⭐ 4.42</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Avg Rating</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #06b6d4;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">98.7%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Availability</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #ec4899;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">27.1%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Bolt+ Share</div>
+            </div>
+        </div>
+            
+        <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 16px; padding: 20px 25px; border: 1px solid #334155; flex: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div style="color: #22c55e; font-size: 1rem; font-weight: 600;">Monthly Orders &amp; Bolt Investment (L12M)</div>
+                <div style="display: flex; gap: 25px; font-size: 0.85rem;">
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px;"></span>Orders</span>
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 20px; height: 3px; background: #f59e0b; border-radius: 2px;"></span>Bolt Spend</span>
+                </div>
+            </div>
+            <div style="position: relative; flex: 1; min-height: 350px;">
+                <div style="position: absolute; left: 0; top: 0; bottom: 35px; width: 45px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.7rem; color: #64748b; text-align: right; padding-right: 8px;">
+                    <span>4,888</span><span>3,666</span><span>2,444</span><span>1,222</span><span>0</span>
+                </div>
+                <div style="position: absolute; right: 0; top: 30%; bottom: 35px; width: 50px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.65rem; color: #f59e0b; text-align: left; padding-left: 8px;">
+                    <span>€16k</span><span>€8k</span><span>€0k</span>
+                </div>
+                <div style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 0; display: flex; flex-direction: column;">
+                    <div style="flex: 1; display: flex; align-items: flex-end; gap: 6px; position: relative; padding-bottom: 5px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 5px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;">
+                            <div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div>
+                            <div style="border-top: 2px solid #475569; width: 100%;"></div>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">3,503</div><div style="width: 85%; height: 225px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">3,612</div><div style="width: 85%; height: 232px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">3,650</div><div style="width: 85%; height: 235px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,582</div><div style="width: 85%; height: 295px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,160</div><div style="width: 85%; height: 268px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">3,989</div><div style="width: 85%; height: 257px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,888</div><div style="width: 85%; height: 315px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,151</div><div style="width: 85%; height: 267px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,053</div><div style="width: 85%; height: 261px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,087</div><div style="width: 85%; height: 263px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,181</div><div style="width: 85%; height: 269px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">4,770</div><div style="width: 85%; height: 307px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div>
+                    </div>
+                    <div style="display: flex; gap: 6px; height: 30px; align-items: center; border-top: 2px solid #475569;">
+                        <div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">06/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">07/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">08/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">09/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">10/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">11/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">12/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">01/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">02/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">03/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">04/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">05/26</div>
+                    </div>
+                </div>
+                <svg style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 35px; pointer-events: none;" viewBox="0 0 1200 315" preserveAspectRatio="none">
+                    <polyline fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+                              points="50.0,226.5 150.0,218.2 250.0,202.5 350.0,188.0 450.0,212.0 550.0,227.0 650.0,217.0 750.0,209.8 850.0,196.5 950.0,193.4 1050.0,170.8 1150.0,64.5" vector-effect="non-scaling-stroke"/>
+                    <circle cx="50.0" cy="226.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="150.0" cy="218.2" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="250.0" cy="202.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="350.0" cy="188.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="450.0" cy="212.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="550.0" cy="227.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="650.0" cy="217.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="750.0" cy="209.8" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="850.0" cy="196.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="950.0" cy="193.4" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1050.0" cy="170.8" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1150.0" cy="64.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                </svg>
+            </div>
+        </div>
+        
+<span class="slide-number">7</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">🍔</span> Burger King - Like-for-Like Growth</h2>
+            <p class="slide-subtitle">Year-over-Year Analysis: May 2025 vs May 2026</p>
+            
+        <div style="display: flex; gap: 40px; align-items: stretch; height: calc(100vh - 220px);">
+            <div style="flex: 2; display: flex; flex-direction: column;">
+                <div class="waterfall-container" style="flex: 1; height: auto; min-height: 400px;">
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">3,303</div>
+                        <div class="waterfall-segment" style="height: 173px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2025</div><div style="font-size: 1rem; font-weight: 800;">BASE</div></div>
+                        </div>
+                        <div class="waterfall-label">LFL Base<br><strong>25</strong> stores</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #22c55e; font-size: 1.3rem;">+1365</div>
+                        <div style="height: 173px;"></div>
+                        <div class="waterfall-segment" style="height: 71px; background: linear-gradient(180deg, #22c55e, #22c55e); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 1.2rem; font-weight: 800;">+41.3%</div></div>
+                        </div>
+                        <div class="waterfall-label">Same-Store<br><strong>Growth</strong></div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #a855f7; font-size: 1.3rem;">+102</div>
+                        <div style="height: 173px;"></div>
+                        <div class="waterfall-segment" style="height: 20px; background: linear-gradient(180deg, #a855f7, #9333ea); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">+2 stores</div><div style="font-size: 0.9rem; font-weight: 700;">NEW</div></div>
+                        </div>
+                        <div class="waterfall-label">New Stores<br><strong>2</strong> locations</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">4,770</div>
+                        <div class="waterfall-segment" style="height: 250px; background: linear-gradient(180deg, #22c55e, #16a34a); color: white; min-width: 110px; box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2026</div><div style="font-size: 1rem; font-weight: 800;">TOTAL</div></div>
+                        </div>
+                        <div class="waterfall-label">Total<br><strong>27</strong> stores</div>
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #22c55e;">+41.3%</div>
+                    <div class="kpi-label" style="font-size: 1rem;">LFL Order Growth</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #a855f7;">+2</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Stores Launched</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem;">102</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Store Orders</div>
+                </div>
+            </div>
+        </div>
+        
+<span class="slide-number">8</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">🍕</span> Pizza Hut</h2>
+            <div style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 15px; padding: 10px 14px; background: #0f172a; border-radius: 8px; border-left: 3px solid #f59e0b;">
+                Avg rating includes WingStreet sub-brand (several locations with missing/low ratings). Core Pizza Hut locations avg ~4.3.
+            </div>
+            
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; margin-bottom: 25px;">
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #22c55e;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">2,168</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Orders</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(239, 68, 68, 0.2); color: #ef4444;">-15.9%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #3b82f6;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">€42,502</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Sales</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(239, 68, 68, 0.2); color: #ef4444;">-18.3%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #a855f7;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">38</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Locations</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #f59e0b;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">⭐ 3.76</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Avg Rating</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #06b6d4;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">99.0%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Availability</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #ec4899;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">28.5%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Bolt+ Share</div>
+            </div>
+        </div>
+            
+        <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 16px; padding: 20px 25px; border: 1px solid #334155; flex: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div style="color: #22c55e; font-size: 1rem; font-weight: 600;">Monthly Orders &amp; Bolt Investment (L12M)</div>
+                <div style="display: flex; gap: 25px; font-size: 0.85rem;">
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px;"></span>Orders</span>
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 20px; height: 3px; background: #f59e0b; border-radius: 2px;"></span>Bolt Spend</span>
+                </div>
+            </div>
+            <div style="position: relative; flex: 1; min-height: 350px;">
+                <div style="position: absolute; left: 0; top: 0; bottom: 35px; width: 45px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.7rem; color: #64748b; text-align: right; padding-right: 8px;">
+                    <span>2,745</span><span>2,059</span><span>1,372</span><span>686</span><span>0</span>
+                </div>
+                <div style="position: absolute; right: 0; top: 30%; bottom: 35px; width: 50px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.65rem; color: #f59e0b; text-align: left; padding-left: 8px;">
+                    <span>€6k</span><span>€3k</span><span>€0k</span>
+                </div>
+                <div style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 0; display: flex; flex-direction: column;">
+                    <div style="flex: 1; display: flex; align-items: flex-end; gap: 6px; position: relative; padding-bottom: 5px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 5px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;">
+                            <div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div>
+                            <div style="border-top: 2px solid #475569; width: 100%;"></div>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,350</div><div style="width: 85%; height: 269px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,267</div><div style="width: 85%; height: 260px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,405</div><div style="width: 85%; height: 275px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,006</div><div style="width: 85%; height: 230px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,719</div><div style="width: 85%; height: 312px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,745</div><div style="width: 85%; height: 315px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,405</div><div style="width: 85%; height: 275px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,281</div><div style="width: 85%; height: 261px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,113</div><div style="width: 85%; height: 242px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,181</div><div style="width: 85%; height: 250px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,570</div><div style="width: 85%; height: 294px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">2,168</div><div style="width: 85%; height: 248px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div>
+                    </div>
+                    <div style="display: flex; gap: 6px; height: 30px; align-items: center; border-top: 2px solid #475569;">
+                        <div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">06/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">07/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">08/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">09/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">10/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">11/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">12/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">01/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">02/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">03/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">04/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">05/26</div>
+                    </div>
+                </div>
+                <svg style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 35px; pointer-events: none;" viewBox="0 0 1200 315" preserveAspectRatio="none">
+                    <polyline fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+                              points="50.0,169.5 150.0,166.6 250.0,144.1 350.0,180.0 450.0,136.1 550.0,149.0 650.0,193.8 750.0,175.8 850.0,141.6 950.0,134.6 1050.0,64.5 1150.0,101.1" vector-effect="non-scaling-stroke"/>
+                    <circle cx="50.0" cy="169.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="150.0" cy="166.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="250.0" cy="144.1" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="350.0" cy="180.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="450.0" cy="136.1" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="550.0" cy="149.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="650.0" cy="193.8" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="750.0" cy="175.8" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="850.0" cy="141.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="950.0" cy="134.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1050.0" cy="64.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1150.0" cy="101.1" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                </svg>
+            </div>
+        </div>
+        
+<span class="slide-number">9</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">🍕</span> Pizza Hut - Like-for-Like Growth</h2>
+            <p class="slide-subtitle">Year-over-Year Analysis: May 2025 vs May 2026</p>
+            
+        <div style="display: flex; gap: 40px; align-items: stretch; height: calc(100vh - 220px);">
+            <div style="flex: 2; display: flex; flex-direction: column;">
+                <div class="waterfall-container" style="flex: 1; height: auto; min-height: 400px;">
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">1,694</div>
+                        <div class="waterfall-segment" style="height: 195px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2025</div><div style="font-size: 1rem; font-weight: 800;">BASE</div></div>
+                        </div>
+                        <div class="waterfall-label">LFL Base<br><strong>21</strong> stores</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #22c55e; font-size: 1.3rem;">+206</div>
+                        <div style="height: 195px;"></div>
+                        <div class="waterfall-segment" style="height: 23px; background: linear-gradient(180deg, #22c55e, #22c55e); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 1.2rem; font-weight: 800;">+12.2%</div></div>
+                        </div>
+                        <div class="waterfall-label">Same-Store<br><strong>Growth</strong></div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #a855f7; font-size: 1.3rem;">+268</div>
+                        <div style="height: 195px;"></div>
+                        <div class="waterfall-segment" style="height: 30px; background: linear-gradient(180deg, #a855f7, #9333ea); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">+17 stores</div><div style="font-size: 0.9rem; font-weight: 700;">NEW</div></div>
+                        </div>
+                        <div class="waterfall-label">New Stores<br><strong>17</strong> locations</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">2,168</div>
+                        <div class="waterfall-segment" style="height: 250px; background: linear-gradient(180deg, #22c55e, #16a34a); color: white; min-width: 110px; box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2026</div><div style="font-size: 1rem; font-weight: 800;">TOTAL</div></div>
+                        </div>
+                        <div class="waterfall-label">Total<br><strong>38</strong> stores</div>
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #22c55e;">+12.2%</div>
+                    <div class="kpi-label" style="font-size: 1rem;">LFL Order Growth</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #a855f7;">+17</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Stores Launched</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem;">268</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Store Orders</div>
+                </div>
+            </div>
+        </div>
+        
+<span class="slide-number">10</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">☕</span> Starbucks</h2>
+            
+            
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; margin-bottom: 25px;">
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #22c55e;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">1,266</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Orders</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(34, 197, 94, 0.2); color: #22c55e;">+0.4%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #3b82f6;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">€17,466</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Sales</div>
+                <div style="font-size: 0.8rem; margin-top: 6px; padding: 3px 10px; border-radius: 12px; display: inline-block; background: rgba(34, 197, 94, 0.2); color: #22c55e;">+5.8%</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #a855f7;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">36</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Locations</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #f59e0b;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">⭐ 4.41</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Avg Rating</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #06b6d4;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">99.4%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Availability</div>
+            </div>
+            <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 12px; padding: 18px; text-align: center; border-top: 3px solid #ec4899;">
+                <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">35.8%</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Bolt+ Share</div>
+            </div>
+        </div>
+            
+        <div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 16px; padding: 20px 25px; border: 1px solid #334155; flex: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div style="color: #22c55e; font-size: 1rem; font-weight: 600;">Monthly Orders &amp; Bolt Investment (L12M)</div>
+                <div style="display: flex; gap: 25px; font-size: 0.85rem;">
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px;"></span>Orders</span>
+                    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 20px; height: 3px; background: #f59e0b; border-radius: 2px;"></span>Bolt Spend</span>
+                </div>
+            </div>
+            <div style="position: relative; flex: 1; min-height: 350px;">
+                <div style="position: absolute; left: 0; top: 0; bottom: 35px; width: 45px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.7rem; color: #64748b; text-align: right; padding-right: 8px;">
+                    <span>1,403</span><span>1,052</span><span>702</span><span>351</span><span>0</span>
+                </div>
+                <div style="position: absolute; right: 0; top: 30%; bottom: 35px; width: 50px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.65rem; color: #f59e0b; text-align: left; padding-left: 8px;">
+                    <span>€2k</span><span>€1k</span><span>€0k</span>
+                </div>
+                <div style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 0; display: flex; flex-direction: column;">
+                    <div style="flex: 1; display: flex; align-items: flex-end; gap: 6px; position: relative; padding-bottom: 5px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 5px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;">
+                            <div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div><div style="border-top: 1px solid #334155; width: 100%;"></div>
+                            <div style="border-top: 2px solid #475569; width: 100%;"></div>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,208</div><div style="width: 85%; height: 271px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,238</div><div style="width: 85%; height: 277px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,372</div><div style="width: 85%; height: 308px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,403</div><div style="width: 85%; height: 315px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,326</div><div style="width: 85%; height: 297px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,327</div><div style="width: 85%; height: 297px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,059</div><div style="width: 85%; height: 237px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,151</div><div style="width: 85%; height: 258px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,011</div><div style="width: 85%; height: 226px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,252</div><div style="width: 85%; height: 281px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,261</div><div style="width: 85%; height: 283px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; z-index: 1;"><div style="font-size: 0.65rem; color: #cbd5e1; margin-bottom: 3px; white-space: nowrap; font-weight: 500;">1,266</div><div style="width: 85%; height: 284px; background: linear-gradient(180deg, #22c55e, #10b981); border-radius: 3px 3px 0 0; min-height: 3px; box-shadow: 0 -2px 8px rgba(34, 197, 94, 0.25);"></div></div>
+                    </div>
+                    <div style="display: flex; gap: 6px; height: 30px; align-items: center; border-top: 2px solid #475569;">
+                        <div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">06/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">07/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">08/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">09/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">10/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">11/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">12/25</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">01/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">02/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">03/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">04/26</div><div style="flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8;">05/26</div>
+                    </div>
+                </div>
+                <svg style="position: absolute; left: 50px; right: 50px; top: 0; bottom: 35px; pointer-events: none;" viewBox="0 0 1200 315" preserveAspectRatio="none">
+                    <polyline fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+                              points="50.0,207.9 150.0,150.4 250.0,161.0 350.0,146.1 450.0,152.6 550.0,157.3 650.0,189.9 750.0,145.9 850.0,145.0 950.0,100.8 1050.0,86.1 1150.0,64.5" vector-effect="non-scaling-stroke"/>
+                    <circle cx="50.0" cy="207.9" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="150.0" cy="150.4" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="250.0" cy="161.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="350.0" cy="146.1" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="450.0" cy="152.6" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="550.0" cy="157.3" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="650.0" cy="189.9" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="750.0" cy="145.9" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="850.0" cy="145.0" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="950.0" cy="100.8" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1050.0" cy="86.1" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="1150.0" cy="64.5" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                </svg>
+            </div>
+        </div>
+        
+<span class="slide-number">11</span></div>
+
+        <div class="slide">
+            <h2 class="slide-title"><span class="emoji">☕</span> Starbucks - Like-for-Like Growth</h2>
+            <p class="slide-subtitle">Year-over-Year Analysis: May 2025 vs May 2026</p>
+            
+        <div style="display: flex; gap: 40px; align-items: stretch; height: calc(100vh - 220px);">
+            <div style="flex: 2; display: flex; flex-direction: column;">
+                <div class="waterfall-container" style="flex: 1; height: auto; min-height: 400px;">
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">1,218</div>
+                        <div class="waterfall-segment" style="height: 240px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2025</div><div style="font-size: 1rem; font-weight: 800;">BASE</div></div>
+                        </div>
+                        <div class="waterfall-label">LFL Base<br><strong>29</strong> stores</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #ef4444; font-size: 1.3rem;">-133</div>
+                        <div style="height: 214px;"></div>
+                        <div class="waterfall-segment" style="height: 26px; background: linear-gradient(180deg, #ef4444, #ef4444); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 1.2rem; font-weight: 800;">-10.9%</div></div>
+                        </div>
+                        <div class="waterfall-label">Same-Store<br><strong>Growth</strong></div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="color: #a855f7; font-size: 1.3rem;">+181</div>
+                        <div style="height: 240px;"></div>
+                        <div class="waterfall-segment" style="height: 35px; background: linear-gradient(180deg, #a855f7, #9333ea); color: white; min-width: 110px;">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">+7 stores</div><div style="font-size: 0.9rem; font-weight: 700;">NEW</div></div>
+                        </div>
+                        <div class="waterfall-label">New Stores<br><strong>7</strong> locations</div>
+                    </div>
+                    <div class="waterfall-bar">
+                        <div class="waterfall-value" style="font-size: 1.3rem;">1,266</div>
+                        <div class="waterfall-segment" style="height: 250px; background: linear-gradient(180deg, #22c55e, #16a34a); color: white; min-width: 110px; box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);">
+                            <div style="text-align: center;"><div style="font-size: 0.75rem; opacity: 0.9;">May 2026</div><div style="font-size: 1rem; font-weight: 800;">TOTAL</div></div>
+                        </div>
+                        <div class="waterfall-label">Total<br><strong>36</strong> stores</div>
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #ef4444;">-10.9%</div>
+                    <div class="kpi-label" style="font-size: 1rem;">LFL Order Growth</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem; color: #a855f7;">+7</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Stores Launched</div>
+                </div>
+                <div class="kpi-card" style="padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="kpi-value" style="font-size: 2.5rem;">181</div>
+                    <div class="kpi-label" style="font-size: 1rem;">New Store Orders</div>
+                </div>
+            </div>
+        </div>
+        
+<span class="slide-number">12</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">⚠️</span> Operations - Top Offenders</h2>
+        <p class="slide-subtitle">Locations with ≥50 orders in May 2026 · bottom/top 5 per metric</p>
+        <div class="brand-section"><div class="brand-header"><span class="brand-emoji">🍗</span><span class="brand-name">KFC</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Availability</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>KFC Praha Arkády Pankrác</td><td>Prague</td><td class='bad-value'>88.7%</td><td>466</td></tr><tr><td>KFC Frydek-Mistek</td><td>Frydek-Mistek</td><td class='bad-value'>94.5%</td><td>274</td></tr><tr><td>KFC Praha Průhonice DT</td><td>Prague</td><td class='bad-value'>95.2%</td><td>119</td></tr><tr><td>KFC Praha Ládví</td><td>Prague</td><td class='bad-value'>95.4%</td><td>453</td></tr><tr><td>KFC Praha Dejvice</td><td>Prague</td><td class='bad-value'>95.5%</td><td>885</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Rating</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>KFC Strakonice DT</td><td>Strakonice</td><td class='bad-value'>⭐ 3.70</td><td>81</td></tr><tr><td>KFC Most U stadionu DT</td><td>Most</td><td class='bad-value'>⭐ 4.08</td><td>92</td></tr><tr><td>KFC Znojmo DT</td><td>Znojmo</td><td class='bad-value'>⭐ 4.12</td><td>201</td></tr><tr><td>KFC Ostrava Poštovní</td><td>Ostrava</td><td class='bad-value'>⭐ 4.14</td><td>360</td></tr><tr><td>KFC České Budějovice DT</td><td>Ceske Budejovice</td><td class='bad-value'>⭐ 4.14</td><td>165</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Late Delivery</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>KFC Ostrava Nová Karolina</td><td>Ostrava</td><td class='bad-value'>47.7%</td><td>85</td></tr><tr><td>KFC Strakonice DT</td><td>Strakonice</td><td class='bad-value'>47.6%</td><td>81</td></tr><tr><td>KFC Trutnov DT</td><td>Trutnov</td><td class='bad-value'>42.0%</td><td>85</td></tr><tr><td>KFC Most DT</td><td>Most</td><td class='bad-value'>36.1%</td><td>227</td></tr><tr><td>KFC Klatovy DT</td><td>Klatovy</td><td class='bad-value'>35.6%</td><td>301</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Refund Rate</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>KFC Kladno</td><td>Kladno</td><td class='bad-value'>3.6%</td><td>196</td></tr><tr><td>KFC Ostrava Poštovní</td><td>Ostrava</td><td class='bad-value'>2.0%</td><td>360</td></tr><tr><td>KFC Frydek-Mistek</td><td>Frydek-Mistek</td><td class=''>1.8%</td><td>274</td></tr><tr><td>KFC Teplice Olympia DT</td><td>Teplice</td><td class=''>1.5%</td><td>70</td></tr><tr><td>KFC České Budějovice DT</td><td>Ceske Budejovice</td><td class=''>1.4%</td><td>165</td></tr>
+            </table>
+        </div></div></div><div class="brand-section"><div class="brand-header"><span class="brand-emoji">🍔</span><span class="brand-name">Burger King</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Availability</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Burger King Prague I.P.Pavlova</td><td>Prague</td><td class='bad-value'>95.9%</td><td>1,385</td></tr><tr><td>Burger King Plzeň Plaza</td><td>Plzen</td><td class='bad-value'>97.5%</td><td>128</td></tr><tr><td>Burger King Prague 28. října</td><td>Prague</td><td class='bad-value'>97.6%</td><td>203</td></tr><tr><td>Burger King Prague Čakovice</td><td>Prague</td><td class='bad-value'>97.7%</td><td>145</td></tr><tr><td>Burger King Masarykovo náměstí</td><td>Pardubice</td><td class='bad-value'>98.0%</td><td>86</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Rating</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Burger King Prague 28. října</td><td>Prague</td><td class='bad-value'>⭐ 4.09</td><td>203</td></tr><tr><td>Burger King Prague Palladium</td><td>Prague</td><td class='bad-value'>⭐ 4.16</td><td>80</td></tr><tr><td>Burger King Plzeň Plaza</td><td>Plzen</td><td class='bad-value'>⭐ 4.30</td><td>128</td></tr><tr><td>Burger King Prague Letňany</td><td>Prague</td><td class='bad-value'>⭐ 4.31</td><td>111</td></tr><tr><td>Burger King Prague Nový Smíchov</td><td>Prague</td><td class='bad-value'>⭐ 4.32</td><td>121</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Late Delivery</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Burger King Mladá Boleslav Bondy</td><td>Mlada Boleslav</td><td class='bad-value'>42.3%</td><td>71</td></tr><tr><td>Burger King Prague Nový Smíchov</td><td>Prague</td><td class='bad-value'>40.2%</td><td>121</td></tr><tr><td>Burger King Ostrava Nová Karolína</td><td>Ostrava</td><td class='bad-value'>37.3%</td><td>80</td></tr><tr><td>Burger King Prague Letňany</td><td>Prague</td><td class='bad-value'>35.7%</td><td>111</td></tr><tr><td>Burger King Prague 28. října</td><td>Prague</td><td class='bad-value'>32.9%</td><td>203</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Refund Rate</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Burger King Olomouc Galerie Šantovka</td><td>Olomouc</td><td class='bad-value'>3.1%</td><td>159</td></tr><tr><td>Burger King Prague Nový Smíchov</td><td>Prague</td><td class='bad-value'>2.1%</td><td>121</td></tr><tr><td>Burger King Prague Letňany</td><td>Prague</td><td class=''>1.3%</td><td>111</td></tr><tr><td>Burger King Prague 28. října</td><td>Prague</td><td class=''>0.9%</td><td>203</td></tr><tr><td>Burger King Prague U Stojanu</td><td>Prague</td><td class=''>0.7%</td><td>353</td></tr>
+            </table>
+        </div></div></div>
+    
+<span class="slide-number">13</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">⚠️</span> Operations - Top Offenders</h2>
+        <p class="slide-subtitle">Locations with ≥50 orders in May 2026</p>
+        <div class="brand-section"><div class="brand-header"><span class="brand-emoji">🍕</span><span class="brand-name">Pizza Hut</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Availability</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Pizza Hut Vodičkova</td><td>Prague</td><td class='bad-value'>93.3%</td><td>380</td></tr><tr><td>Pizza Hut OC Butovice</td><td>Prague</td><td class='bad-value'>96.5%</td><td>101</td></tr><tr><td>Pizza Hut Klapkova</td><td>Prague</td><td class='bad-value'>97.3%</td><td>203</td></tr><tr><td>Pizza Hut Rondel</td><td>Plzen</td><td class='bad-value'>97.6%</td><td>104</td></tr><tr><td>Pizza Hut Michelská</td><td>Prague</td><td class='bad-value'>97.8%</td><td>370</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Rating</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Pizza Hut Vodičkova</td><td>Prague</td><td class='bad-value'>⭐ 3.96</td><td>380</td></tr><tr><td>Pizza Hut Michelská</td><td>Prague</td><td class='bad-value'>⭐ 4.16</td><td>370</td></tr><tr><td>Pizza Hut Klapkova</td><td>Prague</td><td class='bad-value'>⭐ 4.19</td><td>203</td></tr><tr><td>Pizza Hut Centrum Chodov</td><td>Prague</td><td class='bad-value'>⭐ 4.26</td><td>90</td></tr><tr><td>Pizza Hut Palladium</td><td>Prague</td><td class='bad-value'>⭐ 4.29</td><td>153</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Late Delivery</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Pizza Hut OC Butovice</td><td>Prague</td><td class='bad-value'>35.8%</td><td>101</td></tr><tr><td>Pizza Hut Nová Karolína</td><td>Ostrava</td><td class='bad-value'>34.2%</td><td>75</td></tr><tr><td>Pizza Hut Vodičkova</td><td>Prague</td><td class='bad-value'>28.9%</td><td>380</td></tr><tr><td>Pizza Hut Palladium</td><td>Prague</td><td class='bad-value'>28.1%</td><td>153</td></tr><tr><td>Pizza Hut Liberec Forum EX</td><td>Liberec</td><td class='bad-value'>26.9%</td><td>50</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Refund Rate</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Pizza Hut Centrum Chodov</td><td>Prague</td><td class='bad-value'>3.7%</td><td>90</td></tr><tr><td>Pizza Hut Rondel</td><td>Plzen</td><td class='bad-value'>2.3%</td><td>104</td></tr><tr><td>Pizza Hut Vodičkova</td><td>Prague</td><td class=''>1.0%</td><td>380</td></tr><tr><td>Pizza Hut Michelská</td><td>Prague</td><td class=''>0.9%</td><td>370</td></tr><tr><td>Pizza Hut Klapkova</td><td>Prague</td><td class=''>0.9%</td><td>203</td></tr>
+            </table>
+        </div></div></div><div class="brand-section"><div class="brand-header"><span class="brand-emoji">☕</span><span class="brand-name">Starbucks</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Availability</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Starbucks Flora</td><td>Prague</td><td class='bad-value'>99.8%</td><td>96</td></tr><tr><td>Starbucks Šantovka</td><td>Olomouc</td><td class='bad-value'>99.8%</td><td>64</td></tr><tr><td>Starbucks Harfa</td><td>Prague</td><td class='bad-value'>99.9%</td><td>58</td></tr><tr><td>Starbucks Náměstí Svobody</td><td>Brno</td><td class='bad-value'>100.0%</td><td>86</td></tr><tr><td>Starbucks Dejvice</td><td>Prague</td><td class='bad-value'>100.0%</td><td>68</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Lowest Rating</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Starbucks Futurum</td><td>Hradec Kralove</td><td class='bad-value'>⭐ 4.41</td><td>56</td></tr><tr><td>Starbucks Náměstí Svobody</td><td>Brno</td><td class='bad-value'>⭐ 4.42</td><td>86</td></tr><tr><td>Starbucks Šantovka</td><td>Olomouc</td><td class='bad-value'>⭐ 4.43</td><td>64</td></tr><tr><td>Starbucks Flora</td><td>Prague</td><td class='bad-value'>⭐ 4.49</td><td>96</td></tr><tr><td>Starbucks Arkády Pankrác</td><td>Prague</td><td class='bad-value'>⭐ 4.54</td><td>72</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Late Delivery</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Starbucks Šantovka</td><td>Olomouc</td><td class='bad-value'>36.9%</td><td>64</td></tr><tr><td>Starbucks I.P.Pavlova</td><td>Prague</td><td class='bad-value'>36.6%</td><td>67</td></tr><tr><td>Starbucks Harfa</td><td>Prague</td><td class='bad-value'>28.8%</td><td>58</td></tr><tr><td>Starbucks Náměstí Svobody</td><td>Brno</td><td class='bad-value'>27.8%</td><td>86</td></tr><tr><td>Starbucks Flora</td><td>Prague</td><td class='bad-value'>27.8%</td><td>96</td></tr>
+            </table>
+        </div>
+        <div style="flex: 1;">
+            <h4 style="color: #22c55e; margin-bottom: 12px; font-size: 0.95rem;">Highest Refund Rate</h4>
+            <table style="font-size: 0.85rem;">
+                <tr><th>Location</th><th>City</th><th>Metric</th><th>Orders</th></tr>
+                <tr><td>Starbucks Dejvice</td><td>Prague</td><td class='bad-value'>3.3%</td><td>68</td></tr><tr><td>Starbucks Flora</td><td>Prague</td><td class='bad-value'>3.1%</td><td>96</td></tr><tr><td>Starbucks Náměstí Svobody</td><td>Brno</td><td class='bad-value'>2.3%</td><td>86</td></tr><tr><td>Starbucks Harfa</td><td>Prague</td><td class='bad-value'>2.1%</td><td>58</td></tr><tr><td>Starbucks Šantovka</td><td>Olomouc</td><td class=''>1.6%</td><td>64</td></tr>
+            </table>
+        </div></div></div>
+    
+<span class="slide-number">14</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">💸</span> Refund Deductions</h2>
+        <p class="slide-subtitle">Merchant-paid refund deductions (not total refunded GMV to eaters)</p>
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-value">€6,143</div><div class="kpi-label">Total Deductions</div></div>
+            <div class="kpi-card"><div class="kpi-value">0.82%</div><div class="kpi-label">Deduction Rate</div></div>
+        </div>
+        <table>
+            <tr><th>Brand</th><th>Refund Deductions</th><th>Disputes</th><th>Orders</th><th>Deduction Rate</th></tr>
+            <tr>
+            <td><strong>🍗 KFC</strong></td>
+            <td>€4,842</td>
+            <td>€25</td>
+            <td>34,618</td>
+            <td>0.81%</td></tr><tr>
+            <td><strong>🍔 Burger King</strong></td>
+            <td>€795</td>
+            <td>€76</td>
+            <td>4,770</td>
+            <td>0.84%</td></tr><tr>
+            <td><strong>🍕 Pizza Hut</strong></td>
+            <td>€452</td>
+            <td>€0</td>
+            <td>2,168</td>
+            <td>1.06%</td></tr><tr>
+            <td><strong>☕ Starbucks</strong></td>
+            <td>€54</td>
+            <td>€0</td>
+            <td>1,266</td>
+            <td>0.31%</td></tr>
+        </table>
+        <div class="section-note" style="margin-top:20px;padding:15px 20px;background:#1e293b;border-left:4px solid #f59e0b;border-radius:8px;color:#94a3b8;font-size:0.9rem;">
+            ⚠️ KFC deductions up 65% MoM — monitor high-refund locations (Kladno, Ostrava Poštovní)
+        </div>
+    
+<span class="slide-number">15</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">⚡</span> Bolt+ Overview</h2>
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-value">11,635</div><div class="kpi-label">Bolt+ Orders</div></div>
+            <div class="kpi-card"><div class="kpi-value">27.2%</div><div class="kpi-label">Bolt+ Share</div></div>
+            <div class="kpi-card"><div class="kpi-value">+41%</div><div class="kpi-label">MoM B+ Order Growth</div></div>
+        </div>
+        <table><tr><th>Brand</th><th>Bolt+ Orders</th><th>Bolt+ Share</th><th>Total Orders</th></tr><tr>
+            <td><strong>🍗 KFC</strong></td>
+            <td>9,272</td>
+            <td>26.8%</td>
+            <td>34,618</td></tr><tr>
+            <td><strong>🍔 Burger King</strong></td>
+            <td>1,293</td>
+            <td>27.1%</td>
+            <td>4,770</td></tr><tr>
+            <td><strong>🍕 Pizza Hut</strong></td>
+            <td>617</td>
+            <td>28.5%</td>
+            <td>2,168</td></tr><tr>
+            <td><strong>☕ Starbucks</strong></td>
+            <td>453</td>
+            <td>35.8%</td>
+            <td>1,266</td></tr></table>
+        <div class="summary-box" style="margin-top:20px;">
+            <h3>Bolt+ Investment Narrative</h3>
+            <ul>
+                <li><strong>KFC:</strong> Bolt+ share 26.8% — campaign period drove both total and B+ volume</li>
+                <li><strong>Burger King:</strong> +14% MoM with 27.1% Bolt+ share</li>
+                <li><strong>Pizza Hut:</strong> Lower B+ penetration (28.5%) — opportunity to grow enrolled stores</li>
+            </ul>
+        </div>
+    
+<span class="slide-number">16</span></div>
+
+    <div class="slide">
+        <h2 class="slide-title"><span class="emoji">💬</span> Body k diskuzi</h2>
+        <p class="slide-subtitle">Data-driven topics per brand · May 2026 performance</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+            <div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #22c55e; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">1. KFC — Hokejová kampaň</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Výsledky kampaně (+45% objednávky/den), pokračování vs. ukončení</div></div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #ef4444; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">2. KFC — Refundy</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Nárůst refund deductions (+65% MoM) — lokality Kladno, Ostrava</div></div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #3b82f6; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">3. Burger King — Růst</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">+14% MoM objednávek · 27 AmRest lokací</div></div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #f59e0b; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">4. Pizza Hut — Objem</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Pokles objednávek (−16% MoM) — provozní review a dostupnost</div></div></div>
+            <div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #a855f7; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">5. Starbucks — Stabilita</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Flat performance, LFL −11% YoY na stejných prodejnách</div></div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #06b6d4; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">6. Bolt+</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">27.2% podíl portfolia — BK nejsilnější růst B+ objednávek</div></div><div style="background: linear-gradient(145deg, #1e293b, #334155); border-radius: 10px; padding: 14px 16px; border-left: 4px solid #ec4899; margin-bottom: 10px;"><div style="font-size: 1rem; font-weight: 600; color: #f1f5f9;">7. Síť</div><div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">209 aktivních lokací — KFC +37 nových prodejen YoY</div></div></div>
+        </div>
+    
+<span class="slide-number">17</span></div>
+
+    <div class="slide title-slide">
+        <h1>Děkujeme! 🙏</h1>
+        <h2>Questions & Discussion</h2>
+        <div class="date">AmRest CZ — May 2026 MBR</div>
+        <div class="logo-strip"><span>🍗</span><span>🍔</span><span>🍕</span><span>☕</span></div>
+        <span class="slide-number">18</span></div>
+</body>
+</html>
